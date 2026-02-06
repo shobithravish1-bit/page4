@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>A little note💌</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300&display=swap" rel="stylesheet">
+
+<style>
+body{
+    margin:0;
+    min-height:100vh;
+    background:linear-gradient(#ffd6e0,#ff9bb0);
+    overflow-x:hidden;
+    font-family:Poppins;
+    color:white;
+    text-align:center;
+}
+
+/* 🌸 falling petals */
+.petal{
+    position:absolute;
+    width:14px;
+    height:14px;
+    background:#ff7aa8;
+    border-radius:50% 50% 50% 0;
+    opacity:0.8;
+    animation:fall linear forwards;
+}
+
+@keyframes fall{
+    to{
+        transform:translateY(100vh) rotate(360deg);
+        opacity:0;
+    }
+}
+
+/* ✍️ cursive heading */
+.title{
+    font-family:'Great Vibes',cursive;
+    font-size:70px;
+    margin-top:60px;
+}
+
+/* 💌 promises container */
+.card{
+    margin:auto;
+    margin-top:80px;
+margin-bottom:120px;
+    width:500px;
+    background:rgba(255,255,255,0.35);
+    backdrop-filter:blur(12px);
+    padding:40px;
+    border-radius:25px;
+    opacity:0;
+}
+
+/* ✍️ cursive promises */
+.promise{
+    font-family:'Great Vibes',cursive;
+    font-size:34px;
+    opacity:0;
+    transform:translateY(20px);
+    margin:20px;
+}
+
+button{
+    margin-top:50px;
+    padding:14px 30px;
+    border:none;
+    border-radius:25px;
+    cursor:pointer;
+    background:white;
+    color:#ff4f81;
+    font-size:18px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="title">darling a small note</div>
+
+<div class="card" id="card">
+    <div id="p1" class="promise">I gonna be there to annoy you forever 😚😚</div>
+    <div id="p2" class="promise">I promise to support your dreams </div>
+    <div id="p3" class="promise">Darling im gonna make you red daily 😁😁</div>
+    <div id="p4" class="promise">I promise to stay with you all my life ❤️</div>
+<div id="p5" class="promise">I am gonna steal your snacks 😁😁</div>
+
+    <button onclick="location.href='final.html'">Final Surprise 🎁</button>
+</div>
+
+<script>
+// 🌸 falling petals continuously
+setInterval(()=>{
+    let p=document.createElement("div");
+    p.className="petal";
+    p.style.left=Math.random()*100+"vw";
+    p.style.top="-20px";
+    p.style.animationDuration=(5+Math.random()*5)+"s";
+    document.body.appendChild(p);
+    setTimeout(()=>p.remove(),8000);
+},120);
+
+// show card
+setTimeout(()=>{
+    document.getElementById("card").style.transition="1.5s";
+    document.getElementById("card").style.opacity="1";
+},1000);
+
+// reveal promises one by one
+["p1","p2","p3","p4","p5"].forEach((id,i)=>{
+    setTimeout(()=>{
+        let el=document.getElementById(id);
+        el.style.transition="1s";
+        el.style.opacity="1";
+        el.style.transform="translateY(0)";
+    },2000 + i*1500);
+});
+</script>
+
+</body>
+</html>
